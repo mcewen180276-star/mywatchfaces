@@ -14,11 +14,11 @@ import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
 import io.github.muntashirakon.adb.AbsAdbConnectionManager;
 final class WatchConnection extends AbsAdbConnectionManager {
  private final PrivateKey key; private final Certificate cert;
- private static AtomicFile credentials(Context c){return new AtomicFile(new File(c.getNoBackupFilesDir(),"adb-v3.identity"));}
+ private static AtomicFile credentials(Context c){return new AtomicFile(new File(c.getNoBackupFilesDir(),"adb-v4.identity"));}
  static void reset(Context c){credentials(c).delete();}
  WatchConnection(Context c) throws Exception {
   setApi(35);
-  if(Security.getProvider("Conscrypt")==null) Security.insertProviderAt(org.conscrypt.Conscrypt.newProvider(),1);
+  // Let libadb select its documented custom Conscrypt TLS provider.
   AtomicFile store=credentials(c);
   if(store.getBaseFile().exists()){
    try(DataInputStream in=new DataInputStream(store.openRead())){
